@@ -3,7 +3,7 @@ using Amazon.SimpleSystemsManagement.Model;
 
 namespace ApiLambda.DependencyInjection;
 
-public class SecretStore : ISecretStore
+public class SecretsStore : ISecretsStore
 {
     public async Task<string> GetSecretAsync(string secretName)
     {

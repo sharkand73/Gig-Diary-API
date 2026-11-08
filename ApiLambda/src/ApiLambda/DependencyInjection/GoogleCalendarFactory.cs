@@ -5,7 +5,7 @@ using Google.Apis.Services;
 
 namespace ApiLambda.DependencyInjection;
 
-public class GoogleCalendarFactory(ISecretStore secretStore) : IGigCalendarFactory
+public class GoogleCalendarFactory(ISecretsStore secretsStore) : IGigCalendarFactory
 {
     private const string GoogleSecretName = "GigDiaryGoogleConfig";
 
@@ -13,7 +13,7 @@ public class GoogleCalendarFactory(ISecretStore secretStore) : IGigCalendarFacto
     
     private async Task<CalendarService> GetGoogleClient()
     {
-        var credentialJson = await secretStore.GetSecretAsync(GoogleSecretName);
+        var credentialJson = await secretsStore.GetSecretAsync(GoogleSecretName);
         var credential = GoogleCredential
             .FromJson(credentialJson)
             .CreateScoped(CalendarService.Scope.Calendar);

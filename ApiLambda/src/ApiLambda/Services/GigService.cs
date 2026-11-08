@@ -7,19 +7,15 @@ namespace ApiLambda.Services;
 
 public class GigService(
     IGigRepository repository,
-    IGigCalendarFactory calendarFactory,
+    IGigCalendarService calendarService,
     ILogger<GigService> logger) : IGigService
 {
-    private IGigCalendarService? _calendarService;
-
     public async Task<List<Gig>> GetAllGigs() => (await repository.GetAllAsync()).ToList();
 
     public async Task<Gig?> GetGigById(string id) => await repository.GetByIdAsync(id);
 
     public async Task<Gig> CreateGig(Gig gig)
     {
-        var calendarService = await GetGigCalendarService();
-        
         var createdGig = await repository.CreateAsync(gig);
         if (!gig.CalendarSync) return createdGig;
         try
@@ -38,8 +34,6 @@ public class GigService(
 
     public async Task<Gig?> UpdateGig(string id, Gig gig)
     {
-        var calendarService = await GetGigCalendarService();
-        
         var updated = await repository.UpdateAsync(id, gig);
         if (!gig.CalendarSync) return updated;
         try
@@ -64,8 +58,6 @@ public class GigService(
 
     public async Task<bool> DeleteGig(string id)
     {
-        var calendarService = await GetGigCalendarService();
-        
         var gig = await repository.GetByIdAsync(id);
         logger.LogInformation("Deleting gig: {gig}", gig);
         if (gig == null) return false;
@@ -119,11 +111,5 @@ public class GigService(
             );
 
         return new Mappings(postCodes, contacts, instruments);
-    }
-
-    private async Task<IGigCalendarService> GetGigCalendarService()
-    {
-        _calendarService ??= await calendarFactory.CreateGigCalendarAsync();
-        return _calendarService;
     }
 }

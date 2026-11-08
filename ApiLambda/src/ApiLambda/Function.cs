@@ -14,6 +14,7 @@ using Microsoft.Extensions.Logging;
 
 var services = new ServiceCollection();
 services.AddLogging(builder => builder.AddLambdaLogger(Logging.Options));
+await services.AddCalendar();
 services.AddApiLambda();
 var sp = services.BuildServiceProvider();
 var loggerFactory = sp.GetRequiredService<ILoggerFactory>();
