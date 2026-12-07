@@ -41,3 +41,12 @@ jobs:
       - name: Upload to S3
         run: aws s3 cp lambda.zip s3://${{ vars.LAMBDA_BUCKET }}/lambda.zip
         working-directory: ApiLambda/src/ApiLambda
+
+      - name: Trigger Terraform deploy
+        run: |
+          curl -X POST \
+            -H "Authorization: Bearer ${{ secrets.INFRA_DISPATCH_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            https://api.github.com/repos/sharkand73/Gig-Diary-Infrastructure/dispatches \
+            -d '{"event_type":"lambda-updated"}'
+
