@@ -4,7 +4,6 @@ using ApiLambda.Controllers;
 using ApiLambda.Repositories;
 using ApiLambda.Services;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 
 namespace ApiLambda.DependencyInjection;
 

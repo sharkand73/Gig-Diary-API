@@ -6,7 +6,8 @@ namespace ApiLambda.Services;
 
 public class GigCalendarService(CalendarService client) : IGigCalendarService
 {
-    private const string CalendarName = Constants.CalendarName;
+    private static readonly string CalendarName = Environment.GetEnvironmentVariable("CalendarName")
+        ?? throw new InvalidOperationException("CalendarName environment variable is not set");
     
     public async Task<string> CreatEvent(Gig gig)
     {
